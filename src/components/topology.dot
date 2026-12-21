@@ -1,0 +1,14 @@
+graph Network {
+graph[bgcolor="#ffffff", pad=.3,nodesep=.65,ranksep=.6];
+node[shape=box,style="filled,rounded",fontname="DejaVu Sans",fillcolor="#e2f5f3",color="#167969",fontcolor="#11483c",margin=".18,.11"];
+edge[fontname="DejaVu Sans",fontsize=10,color="#427b91",fontcolor="#19384a",penwidth=1.5];
+labelloc="t";label="Three-router lab    |    Transit networks and OSPF costs\n ";fontname="DejaVu Sans Bold";fontsize=15;
+R1 [label="R1\n192.168.10.1"];R2 [label="R2\n192.168.20.1"];R3 [label="R3\n192.168.30.1"];
+{rank=same;R1;R3;}
+R1 -- R3 [label=" 10.0.13.0/30   cost 50 ", style=dashed];
+R2 -- R1 [label="10.0.12.0/30\ncost 10"];
+R2 -- R3 [label="10.0.23.0/30\ncost 10"];
+node[shape=box,fillcolor="#eef3fb",color="#93a8c1",fontcolor="#19384a"];
+B [label="PC B\n192.168.20.10/24"];A [label="PC A\n192.168.10.10/24"];C [label="PC C\n192.168.30.10/24"];
+B -- R2 [label=" LAN B "];R1 -- A [label=" LAN A "];R3 -- C [label=" LAN C "];
+}
