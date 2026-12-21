@@ -1,0 +1,11 @@
+Simulated RJ45 wire map (pin order 1 to 8)
+T568A: white-green, green, white-orange, blue, white-blue, orange, white-brown, brown
+T568B: white-orange, orange, white-green, blue, white-blue, green, white-brown, brown
+PASS A-A [1, 2, 3, 4, 5, 6, 7, 8] straight
+PASS B-B [1, 2, 3, 4, 5, 6, 7, 8] straight
+PASS A-B [3, 6, 1, 4, 5, 2, 7, 8] 10/100 crossover
+PASS B-A [3, 6, 1, 4, 5, 2, 7, 8] 10/100 crossover
+PASS open pin 8 [1, 2, 3, 4, 5, 6, 7, None] fault
+PASS duplicate [None, 2, 3, 4, 5, 6, 7, None] fault
+PASS reversed [8, 7, 6, 5, 4, 3, 2, 1] miswire
+A continuity map cannot measure signal quality, split pairs or fiber loss.

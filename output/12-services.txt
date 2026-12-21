@@ -1,0 +1,10 @@
+Wireshark engine | ns-3 simulated packets | 12-services
+PASS allowed.pcap | http && tcp.port == 80 | matches 2
+  #4  192.0.2.1 -> 192.0.2.2
+  HTTP  GET /lab HTTP/1.1
+  #6  192.0.2.2 -> 192.0.2.1
+  HTTP  HTTP/1.1 200 OK  (text/plain)
+PASS allowed.pcap | mysql && tcp.port == 3306 | matches 1
+  #12  192.0.2.2 -> 192.0.2.1
+  MySQL  Server Greeting  proto=10 version=8.0.0-lab
+PASS allowed.pcap | _ws.malformed | matches 0

@@ -1,0 +1,19 @@
+$ getent ahostsv4 localhost
+127.0.0.1       STREAM localhost
+127.0.0.1       DGRAM  
+127.0.0.1       RAW    
+127.0.0.1       STREAM 
+127.0.0.1       DGRAM  
+127.0.0.1       RAW
+$ getent hosts 127.0.0.1
+127.0.0.1       localhost
+$ getent services http
+http                  80/tcp www
+PASS Local host and service resolution
+Interface lo: 127.0.0.1 mask 255.0.0.0
+PASS The route to localhost uses the loopback source.
+PASS TCP transfer to 127.0.0.1 port 55337
+Local connection states for this server only
+LISTEN ESTABLISHED
+PASS Connected endpoints agree
+No external route is used. Local name service can use the hosts file without DNS.

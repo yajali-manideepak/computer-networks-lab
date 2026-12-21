@@ -1,0 +1,9 @@
+PASS Owned local endpoint 127.0.0.1 unicast
+PASS Model 192.0.2.1 192.0.2.0/24 unicast
+PASS Model 192.0.2.255 192.0.2.0/24 broadcast
+PASS Model 255.255.255.255 192.0.2.0/24 broadcast
+PASS Model 239.1.2.3 192.0.2.0/24 multicast
+PASS Model 192.0.2.0 192.0.2.0/24 network address
+PASS Model 192.0.2.127 192.0.2.0/25 broadcast
+PASS Model 192.0.2.127 192.0.2.0/24 unicast
+PASS Model 192.0.2.1 192.0.2.0/31 unicast

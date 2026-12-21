@@ -1,0 +1,6 @@
+PASS triangle R1 to R3 hops: 1
+  R1 distances: {'R1': 0, 'R2': 1, 'R3': 1}
+PASS direct link down R1 to R3 hops: 2
+  R1 distances: {'R1': 0, 'R2': 1, 'R3': 2}
+PASS isolated R3 R1 to R3 hops: unreachable
+  R1 distances: {'R1': 0, 'R2': 1, 'R3': 16}

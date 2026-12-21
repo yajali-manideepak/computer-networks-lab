@@ -1,0 +1,3 @@
+PASS wired  192.0.2.1 -> 192.0.2.2  sent=3546 received=3546 bytes
+PASS ad-hoc  192.0.2.1 -> 192.0.2.2  sent=3546 received=3546 bytes
+PASS infrastructure  192.0.2.1 -> 192.0.2.2  sent=3546 received=3546 bytes

@@ -1,0 +1,2 @@
+PASS ALLOW HTTP requests=1 replies=1 MySQL sample greetings=1 drops=0
+PASS DROP 192.0.2.2 HTTP requests=0 replies=0 MySQL sample greetings=0 drops=2

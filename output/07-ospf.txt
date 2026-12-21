@@ -1,0 +1,3 @@
+PASS normal | R1 -> R2 -> R3 | cost 20
+PASS R2-R3 down | R1 -> R3 | cost 50
+PASS isolated R3 | unreachable | cost None

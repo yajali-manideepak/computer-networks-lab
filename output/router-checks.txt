@@ -1,0 +1,3 @@
+PASS Three distinct LANs and three matching transit links
+PASS 06-rip three configuration blocks and nine enabled interfaces
+PASS 07-ospf three configuration blocks and nine enabled interfaces

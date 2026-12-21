@@ -1,0 +1,11 @@
+Wireshark engine | ns-3 simulated packets | 11-firewall
+PASS allowed.pcap | http.request && ip.dst == 192.0.2.2 | matches 1
+  #4  192.0.2.1 -> 192.0.2.2
+  HTTP  GET /lab HTTP/1.1
+PASS blocked.pcap | ip.dst == 192.0.2.2 && tcp.flags.syn == 1 | matches 2
+  #1  192.0.2.1 -> 192.0.2.2
+  TCP  49153 → 80 [SYN] Seq=0 Win=65535 Len=0 TSval=1000 TSecr=0 WS=4 SACK_PERM
+  #2  192.0.2.1 -> 192.0.2.2
+  TCP  [TCP Retransmission] 49153 → 80 [SYN] Seq=0 Win=65535 Len=0 TSval=4000 TSecr=0 WS=4 SACK_PERM
+PASS blocked.pcap | ip.src == 192.0.2.2 | matches 0
+PASS blocked.pcap | http | matches 0

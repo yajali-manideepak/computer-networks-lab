@@ -1,0 +1,7 @@
+Wireshark engine | ns-3 simulated packets | 10-http-destination
+PASS allowed.pcap | http.request && ip.dst == 192.0.2.2 | matches 1
+  #4  192.0.2.1 -> 192.0.2.2
+  HTTP  GET /lab HTTP/1.1
+PASS allowed.pcap | http.response.code == 200 && ip.dst == 192.0.2.1 | matches 1
+  #6  192.0.2.2 -> 192.0.2.1
+  HTTP  HTTP/1.1 200 OK  (text/plain)

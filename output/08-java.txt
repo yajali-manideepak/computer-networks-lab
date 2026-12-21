@@ -1,0 +1,9 @@
+Listening on loopback port 46065
+PASS   [HELLO] -> [Hello, client!]
+PASS   [ECHO Computer Networks] -> [Computer Networks]
+PASS   [ECHO నమస్కారం] -> [నమస్కారం]
+PASS   [ECHO ] -> []
+PASS   [ECHO   spacing] -> [  spacing]
+PASS   [HI] -> [Use HELLO, ECHO <text> or QUIT]
+PASS   [QUIT] -> [Bye]
+PASS   EOF after QUIT
