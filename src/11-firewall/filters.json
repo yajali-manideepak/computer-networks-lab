@@ -1,0 +1,6 @@
+[
+ ["allowed", "http.request && ip.dst == 192.0.2.2", 1],
+ ["blocked", "ip.dst == 192.0.2.2 && tcp.flags.syn == 1", 2],
+ ["blocked", "ip.src == 192.0.2.2", 0],
+ ["blocked", "http", 0]
+]
