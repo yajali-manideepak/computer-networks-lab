@@ -1,0 +1,5 @@
+[
+ ["allowed", "http && tcp.port == 80", 2],
+ ["allowed", "mysql && tcp.port == 3306", 1],
+ ["allowed", "_ws.malformed", 0]
+]
