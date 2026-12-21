@@ -1,0 +1,159 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Computer Networks Lab</title><style>*{box-sizing:border-box}body{margin:0;background:#eef3f8;color:#142942;font:16px/1.55 'DejaVu Sans',sans-serif}
+main{max-width:1080px;margin:0 auto;padding:28px 18px}h1{font-size:clamp(23px,4vw,36px);margin:6px 0 18px}
+section{background:white;border:1px solid #cddce5;margin:22px 0;border-radius:14px;padding:24px;break-inside:avoid}
+header{font-size:14px;font-weight:bold;color:#096655;letter-spacing:.05em}h2{font-size:25px;margin:4px 0}
+p{margin:0 0 16px;color:#405368}pre{font:16px/1.52 'DejaVu Sans Mono','Noto Sans Telugu',monospace;background:#11253b;color:#f6fafc;padding:18px;margin:0;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere}
+a{color:#075d55;text-decoration:underline}nav{line-height:2}img{max-width:100%}
+@media(max-width:640px){main{padding:12px}section{padding:10px}pre{padding:12px;font-size:12px}h2{font-size:19px}}
+@media print{@page{size:1120px 860px;margin:0}main{width:1120px;padding:0}body{background:#fff}section{margin:0;padding:30px;border:0;break-before:page}section:first-child{break-before:auto}h2{font-size:30px}pre{font-size:17px}}
+</style><main><header>LOCAL EXECUTION RECORD</header><h1>Computer Networks Lab</h1><p>68 local checks passed across 15 activities. Hardware and Packet Tracer exercises use models. Traffic captures come from ns-3. These are local results.</p><nav><a href="#lab1">01 Network cable continuity</a> &nbsp; / &nbsp; <a href="#lab2">02 Network devices</a> &nbsp; / &nbsp; <a href="#lab3">03 NIC file transfer</a> &nbsp; / &nbsp; <a href="#lab4">04 Linux network commands</a> &nbsp; / &nbsp; <a href="#lab5">05 IPv4 address classification</a> &nbsp; / &nbsp; <a href="#lab6">06 Distance vector routing</a> &nbsp; / &nbsp; <a href="#lab7">07 Link state routing</a> &nbsp; / &nbsp; <a href="#lab8">08 Java Hello and Echo</a> &nbsp; / &nbsp; <a href="#lab9">09 HTTP source filter</a> &nbsp; / &nbsp; <a href="#lab10">10 HTTP destination filter</a> &nbsp; / &nbsp; <a href="#lab11">11 Destination drop rule</a> &nbsp; / &nbsp; <a href="#lab12">12 HTTP and MySQL traffic</a> &nbsp; / &nbsp; <a href="#lab13">13 Wired dumbbell</a> &nbsp; / &nbsp; <a href="#lab14">14 Static wireless network</a> &nbsp; / &nbsp; <a href="#lab15">15 Mobile wireless network</a></nav><section id="lab1"><header>COMPUTER NETWORKS &nbsp; / &nbsp; 01</header><h2>Network cable continuity</h2><p>Simulated eight-pin continuity tests</p><pre>Simulated RJ45 wire map (pin order 1 to 8)
+T568A: white-green, green, white-orange, blue, white-blue, orange, white-brown, brown
+T568B: white-orange, orange, white-green, blue, white-blue, green, white-brown, brown
+PASS A-A [1, 2, 3, 4, 5, 6, 7, 8] straight
+PASS B-B [1, 2, 3, 4, 5, 6, 7, 8] straight
+PASS A-B [3, 6, 1, 4, 5, 2, 7, 8] 10/100 crossover
+PASS B-A [3, 6, 1, 4, 5, 2, 7, 8] 10/100 crossover
+PASS open pin 8 [1, 2, 3, 4, 5, 6, 7, None] fault
+PASS duplicate [None, 2, 3, 4, 5, 6, 7, None] fault
+PASS reversed [8, 7, 6, 5, 4, 3, 2, 1] miswire
+A continuity map cannot measure signal quality, split pairs or fiber loss.</pre></section><section id="lab2"><header>COMPUTER NETWORKS &nbsp; / &nbsp; 02</header><h2>Network devices</h2><p>Simulated forwarding and port settings</p><pre>PASS Hub repeats from port 1 to {2, 3}
+PASS Unknown address floods to {2, 3}
+PASS Learned return path {1}
+PASS Known destination {2}
+PASS Same-port frame set()
+PASS Managed port 2 in Mbps 10
+PASS Unmanaged switch rejects a manual change
+PASS Route 198.51.100.22 LAN B
+PASS Route 203.0.113.4 no route</pre></section><section id="lab3"><header>COMPUTER NETWORKS &nbsp; / &nbsp; 03</header><h2>NIC file transfer</h2><p>ns-3 simulation · three network modes</p><pre>PASS wired  192.0.2.1 -&gt; 192.0.2.2  sent=3546 received=3546 bytes
+PASS ad-hoc  192.0.2.1 -&gt; 192.0.2.2  sent=3546 received=3546 bytes
+PASS infrastructure  192.0.2.1 -&gt; 192.0.2.2  sent=3546 received=3546 bytes</pre></section><section id="lab4"><header>COMPUTER NETWORKS &nbsp; / &nbsp; 04</header><h2>Linux network commands</h2><p>Local resolver and loopback TCP</p><pre>$ getent ahostsv4 localhost
+127.0.0.1       STREAM localhost
+127.0.0.1       DGRAM  
+127.0.0.1       RAW    
+127.0.0.1       STREAM 
+127.0.0.1       DGRAM  
+127.0.0.1       RAW
+$ getent hosts 127.0.0.1
+127.0.0.1       localhost
+$ getent services http
+http                  80/tcp www
+PASS Local host and service resolution
+Interface lo: 127.0.0.1 mask 255.0.0.0
+PASS The route to localhost uses the loopback source.
+PASS TCP transfer to 127.0.0.1 port 55337
+Local connection states for this server only
+LISTEN ESTABLISHED
+PASS Connected endpoints agree
+No external route is used. Local name service can use the hosts file without DNS.</pre></section><section id="lab5"><header>COMPUTER NETWORKS &nbsp; / &nbsp; 05</header><h2>IPv4 address classification</h2><p>Local endpoint and model subnets</p><pre>PASS Owned local endpoint 127.0.0.1 unicast
+PASS Model 192.0.2.1 192.0.2.0/24 unicast
+PASS Model 192.0.2.255 192.0.2.0/24 broadcast
+PASS Model 255.255.255.255 192.0.2.0/24 broadcast
+PASS Model 239.1.2.3 192.0.2.0/24 multicast
+PASS Model 192.0.2.0 192.0.2.0/24 network address
+PASS Model 192.0.2.127 192.0.2.0/25 broadcast
+PASS Model 192.0.2.127 192.0.2.0/24 unicast
+PASS Model 192.0.2.1 192.0.2.0/31 unicast</pre></section><section id="lab6"><header>COMPUTER NETWORKS &nbsp; / &nbsp; 06</header><h2>Distance vector routing</h2><p>Hop counts in a graph model</p><pre>PASS triangle R1 to R3 hops: 1
+  R1 distances: {&#x27;R1&#x27;: 0, &#x27;R2&#x27;: 1, &#x27;R3&#x27;: 1}
+PASS direct link down R1 to R3 hops: 2
+  R1 distances: {&#x27;R1&#x27;: 0, &#x27;R2&#x27;: 1, &#x27;R3&#x27;: 2}
+PASS isolated R3 R1 to R3 hops: unreachable
+  R1 distances: {&#x27;R1&#x27;: 0, &#x27;R2&#x27;: 1, &#x27;R3&#x27;: 16}</pre></section><section id="lab7"><header>COMPUTER NETWORKS &nbsp; / &nbsp; 07</header><h2>Link state routing</h2><p>OSPF costs in a graph model</p><pre>PASS normal | R1 -&gt; R2 -&gt; R3 | cost 20
+PASS R2-R3 down | R1 -&gt; R3 | cost 50
+PASS isolated R3 | unreachable | cost None</pre></section><section id="lab8"><header>COMPUTER NETWORKS &nbsp; / &nbsp; 08</header><h2>Java Hello and Echo</h2><p>Loopback TCP · Unicode and session tests</p><pre>Listening on loopback port 46065
+PASS   [HELLO] -&gt; [Hello, client!]
+PASS   [ECHO Computer Networks] -&gt; [Computer Networks]
+PASS   [ECHO నమస్కారం] -&gt; [నమస్కారం]
+PASS   [ECHO ] -&gt; []
+PASS   [ECHO   spacing] -&gt; [  spacing]
+PASS   [HI] -&gt; [Use HELLO, ECHO &lt;text&gt; or QUIT]
+PASS   [QUIT] -&gt; [Bye]
+PASS   EOF after QUIT</pre></section><section id="lab9"><header>COMPUTER NETWORKS &nbsp; / &nbsp; 09</header><h2>HTTP source filter</h2><p>Wireshark engine · simulated PCAP</p><pre>Wireshark engine | ns-3 simulated packets | 09-http-source
+PASS allowed.pcap | http.request &amp;&amp; ip.src == 192.0.2.1 | matches 1
+  #4  192.0.2.1 -&gt; 192.0.2.2
+  HTTP  GET /lab HTTP/1.1
+PASS allowed.pcap | http.request &amp;&amp; ip.src == 192.0.2.2 | matches 0</pre></section><section id="lab10"><header>COMPUTER NETWORKS &nbsp; / &nbsp; 10</header><h2>HTTP destination filter</h2><p>Wireshark engine · simulated PCAP</p><pre>Wireshark engine | ns-3 simulated packets | 10-http-destination
+PASS allowed.pcap | http.request &amp;&amp; ip.dst == 192.0.2.2 | matches 1
+  #4  192.0.2.1 -&gt; 192.0.2.2
+  HTTP  GET /lab HTTP/1.1
+PASS allowed.pcap | http.response.code == 200 &amp;&amp; ip.dst == 192.0.2.1 | matches 1
+  #6  192.0.2.2 -&gt; 192.0.2.1
+  HTTP  HTTP/1.1 200 OK  (text/plain)</pre></section><section id="lab11"><header>COMPUTER NETWORKS &nbsp; / &nbsp; 11</header><h2>Destination drop rule</h2><p>ns-3 drop rule · no host changes</p><pre>Wireshark engine | ns-3 simulated packets | 11-firewall
+PASS allowed.pcap | http.request &amp;&amp; ip.dst == 192.0.2.2 | matches 1
+  #4  192.0.2.1 -&gt; 192.0.2.2
+  HTTP  GET /lab HTTP/1.1
+PASS blocked.pcap | ip.dst == 192.0.2.2 &amp;&amp; tcp.flags.syn == 1 | matches 2
+  #1  192.0.2.1 -&gt; 192.0.2.2
+  TCP  49153 → 80 [SYN] Seq=0 Win=65535 Len=0 TSval=1000 TSecr=0 WS=4 SACK_PERM
+  #2  192.0.2.1 -&gt; 192.0.2.2
+  TCP  [TCP Retransmission] 49153 → 80 [SYN] Seq=0 Win=65535 Len=0 TSval=4000 TSecr=0 WS=4 SACK_PERM
+PASS blocked.pcap | ip.src == 192.0.2.2 | matches 0
+PASS blocked.pcap | http | matches 0</pre></section><section id="lab12"><header>COMPUTER NETWORKS &nbsp; / &nbsp; 12</header><h2>HTTP and MySQL traffic</h2><p>Wireshark engine · simulated services</p><pre>Wireshark engine | ns-3 simulated packets | 12-services
+PASS allowed.pcap | http &amp;&amp; tcp.port == 80 | matches 2
+  #4  192.0.2.1 -&gt; 192.0.2.2
+  HTTP  GET /lab HTTP/1.1
+  #6  192.0.2.2 -&gt; 192.0.2.1
+  HTTP  HTTP/1.1 200 OK  (text/plain)
+PASS allowed.pcap | mysql &amp;&amp; tcp.port == 3306 | matches 1
+  #12  192.0.2.2 -&gt; 192.0.2.1
+  MySQL  Server Greeting  proto=10 version=8.0.0-lab
+PASS allowed.pcap | _ws.malformed | matches 0</pre></section><section id="lab13"><header>COMPUTER NETWORKS &nbsp; / &nbsp; 13</header><h2>Wired dumbbell</h2><p>ns-3 · six nodes · 2 Mbps bottleneck</p><pre>Flow              TX       RX     Delivery     Delay (ms)     Goodput (Mbps)
+FTP-like-TCP     1703     1693     99.4128%      303.3881           1.3836
+CBR-UDP           999      999    100.0000%      305.1942           0.6394
+
+Time (s)   Receiver x (m)      TCP payload (B)      UDP payload (B)
+       0                0                    0                    0
+       1                0                    0                    0
+       2                0               175104                53600
+       3                0               338944               128000
+       4                0               456704               206400
+       5                0               651264               292800
+       6                0               802816               380000
+       7                0               962560               458400
+       8                0              1121280               538400
+       9                0              1280000               618400
+      10                0              1439744               697600
+      11                0              1601536               773600
+      12                0              1729536               799200
+
+PASS dumbbell FTP-like-TCP 1693/1703 99.4128% 1.3836 Mbps
+PASS dumbbell CBR-UDP 999/999 100.0000% 0.6394 Mbps</pre></section><section id="lab14"><header>COMPUTER NETWORKS &nbsp; / &nbsp; 14</header><h2>Static wireless network</h2><p>ns-3 · four fixed nodes · range 35 m</p><pre>Flow              TX       RX     Delivery     Delay (ms)     Goodput (Mbps)
+FTP-like-TCP     4697     4697    100.0000%      245.7997           3.8445
+CBR-UDP           999      999    100.0000%        3.8168           0.6394
+
+Time (s)   Receiver x (m)      TCP payload (B)      UDP payload (B)
+       0               15                    0                    0
+       1               15                    0                    0
+       2               15               456704                79200
+       3               15               925696               159200
+       4               15              1398784               239200
+       5               15              1871872               319200
+       6               15              2343936               399200
+       7               15              2816000               479200
+       8               15              3282944               559200
+       9               15              3748864               639200
+      10               15              4216832               719200
+      11               15              4676608               799200
+      12               15              4805632               799200
+
+PASS static FTP-like-TCP 4697/4697 100.0000% 3.8445 Mbps
+PASS static CBR-UDP 999/999 100.0000% 0.6394 Mbps</pre></section><section id="lab15"><header>COMPUTER NETWORKS &nbsp; / &nbsp; 15</header><h2>Mobile wireless network</h2><p>ns-3 · moving receiver · range 35 m</p><pre>Flow              TX       RX     Delivery     Delay (ms)     Goodput (Mbps)
+FTP-like-TCP     5017     5017    100.0000%      230.9468           4.1066
+CBR-UDP           999      512     51.2513%       40.8223           0.3277
+
+Time (s)   Receiver x (m)      TCP payload (B)      UDP payload (B)
+       0               15                    0                    0
+       1               21                    0                    0
+       2               27               458752                79200
+       3               33               940032               159200
+       4               39              1449984               186400
+       5               45              1987584               186400
+       6               51              2536448               186400
+       7               45              3076096               186400
+       8               39              3611648               186400
+       9               33              4086784               249600
+      10               27              4542464               329600
+      11               21              5002240               409600
+      12               15              5133312               409600
+
+PASS mobile FTP-like-TCP 5017/5017 100.0000% 4.1066 Mbps
+PASS mobile CBR-UDP 512/999 51.2513% 0.3277 Mbps</pre></section></main></html>
